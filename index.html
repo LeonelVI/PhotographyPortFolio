@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Fotografía</title>
+    <!-- Incluye la librería de Tailwind CSS para un diseño moderno y responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #f7a18e;
+            --secondary-color: #8da4f4;
+            --bg-dark: #0f0f1a;
+            --text-light: #e0e0e0;
+            --card-bg: #1a1a2e;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Estilos para el efecto de scroll-reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilo para el efecto hover de las tarjetas */
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .portfolio-item img {
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .portfolio-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay-text {
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-fixed {
+            background-color: rgba(15, 15, 26, 0.9);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-900">
+
+    <!-- Navegación -->
+    <header id="nav" class="fixed top-0 left-0 w-full z-50 transition-colors duration-500 py-4">
+        <nav class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-wide text-white">Nombre Apellido</a>
+            <div class="space-x-4 md:space-x-8 hidden md:flex">
+                <a href="#about" class="text-gray-300 hover:text-white transition-colors duration-300">Sobre Mí</a>
+                <a href="#portfolio" class="text-gray-300 hover:text-white transition-colors duration-300">Portafolio</a>
+                <a href="#services" class="text-gray-300 hover:text-white transition-colors duration-300">Servicios</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition-colors duration-300">Contacto</a>
+            </div>
+            <!-- Botón del menú hamburguesa para móviles -->
+            <button class="md:hidden text-white focus:outline-none" onclick="toggleMenu()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Menú móvil -->
+        <div id="mobile-menu" class="hidden md:hidden w-full text-center py-4 bg-gray-900 bg-opacity-90 backdrop-filter backdrop-blur-sm transition-all duration-300">
+            <a href="#about" class="block py-2 text-white hover:bg-gray-700">Sobre Mí</a>
+            <a href="#portfolio" class="block py-2 text-white hover:bg-gray-700">Portafolio</a>
+            <a href="#services" class="block py-2 text-white hover:bg-gray-700">Servicios</a>
+            <a href="#contact" class="block py-2 text-white hover:bg-gray-700">Contacto</a>
+        </div>
+    </header>
+
+    <!-- Sección principal (Hero) -->
+    <section class="h-screen flex items-center justify-center text-center bg-cover bg-center" style="background-image: url('https://placehold.co/1920x1080/4a4a4a/ffffff?text=Tu+Imagen+Principal');">
+        <div class="bg-black bg-opacity-40 w-full h-full flex items-center justify-center">
+            <div class="container mx-auto px-4 reveal">
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-white mb-4">NOMBRE FOTÓGRAFO/A</h1>
+                <p class="text-lg sm:text-xl md:text-2xl text-gray-200 mb-8">Capturando momentos, contando historias.</p>
+                <a href="#portfolio" class="bg-white text-gray-900 font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-200 transition-colors duration-300">Ver Portafolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Sobre Mí -->
+    <section id="about" class="py-20 md:py-32 bg-gray-900">
+        <div class="container mx-auto px-4 md:px-8 max-w-5xl flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 reveal">
+                <!-- Reemplaza esta URL con una foto tuya -->
+                <img src="https://placehold.co/500x500/3a3a3a/ffffff?text=Tu+Foto+Aquí" alt="Foto de Perfil" class="rounded-3xl shadow-lg transform hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="md:w-1/2 text-center md:text-left reveal mt-8 md:mt-0">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white">Sobre Mí</h2>
+                <p class="text-base sm:text-lg text-gray-400 mb-6 leading-relaxed">Soy un fotógrafo/a apasionado/a con sede en [Tu Ciudad]. Mi objetivo es capturar la esencia de cada momento y convertirlo en un recuerdo atemporal. Me especializo en [Tus especialidades, por ejemplo: fotografía de retratos, paisajes, bodas]. Me encanta la luz natural y buscar la belleza en los detalles más pequeños.</p>
+                <p class="text-base sm:text-lg text-gray-400 leading-relaxed">Trabajo para que mis clientes se sientan cómodos frente a la cámara, creando un ambiente relajado y auténtico. Si buscas un fotógrafo que capture tus historias con sinceridad y arte, has llegado al lugar correcto.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Portafolio -->
+    <section id="portfolio" class="py-20 md:py-32 bg-gray-800">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white">Mi Trabajo</h2>
+                <p class="text-base sm:text-lg text-gray-400 mt-4">Una selección de mis proyectos más recientes.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+                <!-- Ítem del Portafolio 1 -->
+                <div class="portfolio-item">
+                    <!-- Reemplaza esta URL con una de tus fotos -->
+                    <img src="https://placehold.co/800x600/5a5a5a/ffffff?text=Paisaje" alt="Paisaje" class="w-full h-auto rounded-xl shadow-md">
+                    <div class="overlay">
+                        <span class="overlay-text">Paisaje</span>
+                    </div>
+                </div>
+                <!-- Ítem del Portafolio 2 -->
+                <div class="portfolio-item">
+                    <img src="https://placehold.co/800x600/6a6a6a/ffffff?text=Retrato" alt="Retrato" class="w-full h-auto rounded-xl shadow-md">
+                    <div class="overlay">
+                        <span class="overlay-text">Retrato</span>
+                    </div>
+                </div>
+                <!-- Ítem del Portafolio 3 -->
+                <div class="portfolio-item">
+                    <img src="https://placehold.co/800x600/7a7a7a/ffffff?text=Bodas" alt="Bodas" class="w-full h-auto rounded-xl shadow-md">
+                    <div class="overlay">
+                        <span class="overlay-text">Bodas</span>
+                    </div>
+                </div>
+                <!-- Ítem del Portafolio 4 -->
+                <div class="portfolio-item">
+                    <img src="https://placehold.co/800x600/8a8a8a/ffffff?text=Naturaleza" alt="Naturaleza" class="w-full h-auto rounded-xl shadow-md">
+                    <div class="overlay">
+                        <span class="overlay-text">Naturaleza</span>
+                    </div>
+                </div>
+                <!-- Ítem del Portafolio 5 -->
+                <div class="portfolio-item">
+                    <img src="https://placehold.co/800x600/9a9a9a/ffffff?text=Moda" alt="Moda" class="w-full h-auto rounded-xl shadow-md">
+                    <div class="overlay">
+                        <span class="overlay-text">Moda</span>
+                    </div>
+                </div>
+                <!-- Ítem del Portafolio 6 -->
+                <div class="portfolio-item">
+                    <img src="https://placehold.co/800x600/a0a0a0/ffffff?text=Producto" alt="Producto" class="w-full h-auto rounded-xl shadow-md">
+                    <div class="overlay">
+                        <span class="overlay-text">Producto</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <section id="services" class="py-20 md:py-32 bg-gray-900">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white">Servicios</h2>
+                <p class="text-base sm:text-lg text-gray-400 mt-4">Ofrezco una variedad de servicios fotográficos para tus necesidades.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+                <!-- Tarjeta de Servicio 1 -->
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-lg text-center transform hover:scale-105 transition-transform duration-500">
+                    <h3 class="text-xl sm:text-2xl font-semibold mb-4 text-white">Retratos</h3>
+                    <p class="text-sm sm:text-base text-gray-400 leading-relaxed">Sesiones personalizadas para capturar tu personalidad, ya sea en un estudio o en exteriores.</p>
+                </div>
+                <!-- Tarjeta de Servicio 2 -->
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-lg text-center transform hover:scale-105 transition-transform duration-500">
+                    <h3 class="text-xl sm:text-2xl font-semibold mb-4 text-white">Eventos y Bodas</h3>
+                    <p class="text-sm sm:text-base text-gray-400 leading-relaxed">Documentación completa de tu gran día, capturando cada emoción y detalle.</p>
+                </div>
+                <!-- Tarjeta de Servicio 3 -->
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-lg text-center transform hover:scale-105 transition-transform duration-500">
+                    <h3 class="text-xl sm:text-2xl font-semibold mb-4 text-white">Fotografía Comercial</h3>
+                    <p class="text-sm sm:text-base text-gray-400 leading-relaxed">Imágenes de alta calidad para productos, marcas y negocios que necesitan destacar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contact" class="py-20 md:py-32 bg-gray-800">
+        <div class="container mx-auto px-4 md:px-8 max-w-2xl reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white">Contáctame</h2>
+                <p class="text-base sm:text-lg text-gray-400 mt-4">¡Me encantaría saber de ti! Llena el formulario y me pondré en contacto lo antes posible.</p>
+            </div>
+            <form action="#" method="POST" class="space-y-6">
+                <div>
+                    <input type="text" id="name" name="name" placeholder="Tu Nombre" class="w-full bg-gray-900 text-white border-2 border-gray-700 rounded-md py-3 px-4 focus:outline-none focus:border-white transition-colors duration-300">
+                </div>
+                <div>
+                    <input type="email" id="email" name="email" placeholder="Tu Email" class="w-full bg-gray-900 text-white border-2 border-gray-700 rounded-md py-3 px-4 focus:outline-none focus:border-white transition-colors duration-300">
+                </div>
+                <div>
+                    <textarea id="message" name="message" rows="5" placeholder="Tu Mensaje" class="w-full bg-gray-900 text-white border-2 border-gray-700 rounded-md py-3 px-4 focus:outline-none focus:border-white transition-colors duration-300"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-white text-gray-900 font-semibold py-3 px-6 rounded-full shadow-lg hover:bg-gray-200 transition-colors duration-300">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Pie de Página (Footer) -->
+    <footer class="py-12 bg-gray-900 text-center text-gray-400 reveal">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2024 Nombre Apellido. Todos los derechos reservados.</p>
+            <div class="flex justify-center space-x-4 mt-4 text-white">
+                <a href="#" class="hover:text-gray-300 transition-colors duration-300">Instagram</a>
+                <a href="#" class="hover:text-gray-300 transition-colors duration-300">Facebook</a>
+                <a href="#" class="hover:text-gray-300 transition-colors duration-300">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script para animaciones y navegación -->
+    <script>
+        // Animación de la barra de navegación al hacer scroll
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('nav-fixed');
+            } else {
+                nav.classList.remove('nav-fixed');
+            }
+        });
+
+        // Animación de revelado de elementos al hacer scroll (Scroll-reveal)
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Dejar de observar una vez que se activa
+                }
+            });
+        }, {
+            threshold: 0.2 // Porcentaje del elemento visible para activar
+        });
+
+        revealElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Script para el menú de navegación móvil (hamburguesa)
+        function toggleMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+    </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"979d77665df93580","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"version":"2025.8.0","token":"5070e21320304a1ba2b0a42ce9682840"}' crossorigin="anonymous"></script>
+</body>
+</html>
